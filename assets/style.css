@@ -1,0 +1,229 @@
+/* ============================================================
+   Planungstool TTG - gemeinsames Stylesheet
+   Farben und Grundwerte nur über die Variablen in :root ändern.
+   ============================================================ */
+
+:root {
+  --bg: #ffffff;        /* Seitenhintergrund */
+  --bg-soft: #f4f6f8;   /* leicht abgesetzte Flächen */
+  --fg: #24303a;        /* Textfarbe */
+  --muted: #55626e;     /* Nebentext, ca. 6.3:1 auf --bg */
+  --ac: #2f6a8d;        /* Akzentfarbe, ca. 5.9:1 auf --bg (WCAG AA) */
+  --ac-dunkel: #24536f; /* Hover und aktive Zustände */
+  --ac-soft: #e9f0f4;   /* helle Akzentfläche */
+  --line: #d8dee3;      /* Rahmen und Trennlinien */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Source Sans 3", "Source Sans Pro", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+/* --- Sprunglink für Tastaturbedienung --- */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ac);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip:focus { left: 0; }
+
+/* --- Kopfbereich --- */
+.site-head {
+  border-bottom: 3px solid var(--ac);
+  background: var(--bg);
+}
+.site-head-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.1rem 1.25rem 0.9rem;
+}
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ac);
+  text-decoration: none;
+}
+.brand:hover, .brand:focus { color: var(--ac-dunkel); text-decoration: underline; }
+.tagline {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* --- Grundlayout: Navigation links, Inhalt rechts --- */
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* --- Navigation --- */
+.sitenav { position: sticky; top: 1rem; }
+.sitenav summary { display: none; } /* Menü-Knopf nur auf schmalen Bildschirmen */
+.sitenav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sitenav li { margin: 0; }
+.sitenav a {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  color: var(--fg);
+  text-decoration: none;
+}
+.sitenav a:hover, .sitenav a:focus { background: var(--ac-soft); color: var(--ac-dunkel); }
+.sitenav a[aria-current="page"] {
+  background: var(--ac);
+  color: #fff;
+  font-weight: 600;
+}
+/* Eingerückte Punkte wie im Original (Phasen und Unterseiten) */
+.sitenav li.phase > a, .sitenav li.sub > a { padding-left: 1.6rem; }
+.sitenav li.sub > a { font-size: 0.95rem; }
+
+/* --- Inhalt --- */
+main { min-width: 0; max-width: 72ch; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 1rem; color: var(--ac-dunkel); }
+h2 { font-size: 1.35rem; margin: 2rem 0 0.6rem; }
+h3 { font-size: 1.1rem; margin: 1.4rem 0 0.4rem; }
+a { color: var(--ac); }
+a:hover, a:focus { color: var(--ac-dunkel); }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.2rem 0; }
+blockquote {
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--line);
+  background: var(--bg-soft);
+  font-style: italic;
+}
+blockquote p { margin: 0.3rem 0; }
+
+/* --- Ziel-Box am Seitenanfang --- */
+.ziel {
+  border-left: 4px solid var(--ac);
+  background: var(--ac-soft);
+  padding: 0.7rem 1rem;
+  border-radius: 0 8px 8px 0;
+  margin: 0 0 1.5rem;
+}
+
+/* --- Hinweis-Box --- */
+.hinweis {
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  margin: 1rem 0;
+}
+.hinweis p { margin: 0.3rem 0; }
+
+/* --- Klappbare Abschnitte --- */
+details.abschnitt {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 0.9rem 0;
+  background: var(--bg);
+}
+details.abschnitt > summary {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--ac-dunkel);
+  border-radius: 10px;
+  list-style: none;
+}
+details.abschnitt > summary::-webkit-details-marker { display: none; }
+details.abschnitt > summary::before {
+  content: "\25B8"; /* Dreieck nach rechts */
+  display: inline-block;
+  margin-right: 0.55rem;
+  color: var(--ac);
+  transition: transform 0.15s ease;
+}
+details.abschnitt[open] > summary::before { transform: rotate(90deg); }
+details.abschnitt > summary:hover, details.abschnitt > summary:focus { background: var(--ac-soft); }
+details.abschnitt[open] > summary { border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+.abschnitt-inhalt { padding: 0.25rem 1.1rem 1rem; }
+
+/* --- Block "Mögliches Vorgehen" --- */
+.vorgehen {
+  background: var(--bg-soft);
+  border-left: 4px solid var(--ac);
+  border-radius: 0 8px 8px 0;
+  padding: 0.6rem 1rem 0.8rem;
+  margin: 1.2rem 0 0.3rem;
+}
+.vorgehen > h3, .vorgehen > h4 { margin: 0.2rem 0 0.5rem; font-size: 1rem; color: var(--ac-dunkel); }
+
+/* --- Abbildungen und Platzhalter --- */
+figure.abb { margin: 1.5rem 0; }
+figure.abb img { max-width: 100%; height: auto; }
+figure.abb figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
+figure.platzhalter .abb-box {
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  padding: 2.2rem 1rem;
+  text-align: center;
+}
+
+/* --- Fussbereich --- */
+.site-foot {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* --- Schmale Bildschirme --- */
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; gap: 1rem; padding-top: 1rem; }
+  .sitenav { position: static; }
+  .sitenav details {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.2rem 0.4rem;
+  }
+  .sitenav summary {
+    display: list-item;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.4rem 0.5rem;
+    color: var(--ac-dunkel);
+  }
+}
+
+/* --- Druck: Navigation weg, Abschnitte offen und rahmenlos --- */
+@media print {
+  .site-head, .sitenav, .skip, .site-foot { display: none; }
+  body { font-size: 11pt; color: #000; }
+  .layout { display: block; max-width: none; padding: 0; }
+  main { max-width: none; }
+  details.abschnitt, .hinweis { border: none; }
+  details.abschnitt > summary { padding-left: 0; border-bottom: 1px solid #000; }
+  details.abschnitt > summary::before { content: ""; margin: 0; }
+  .abschnitt-inhalt { padding: 0.25rem 0 1rem; }
+  a { color: #000; text-decoration: none; }
+  .ziel, .vorgehen { background: none; border-left: 3px solid #000; }
+}
