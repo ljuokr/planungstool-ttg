@@ -10,16 +10,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
-    <p class="tagline">Makroplanung eines Unterrichtsvorhabens im Textilen und Technischen Gestalten</p>
-  </div>
-</header>
-<div class="layout">
-  <nav class="sitenav" aria-label="Hauptnavigation">
-    <details open>
-      <summary>Menü</summary>
+<header class="topbar">
+  <details class="nav-drawer">
+    <summary aria-label="Navigation"><span class="icon" aria-hidden="true"></span></summary>
+    <nav aria-label="Hauptnavigation">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="inhaltsverzeichnis.html">Inhaltsverzeichnis</a></li>
@@ -31,15 +25,21 @@
         <li><a href="einfuehrung.html">Einführung</a></li>
         <li><a href="planungsprodukte.html">Planungsprodukte</a></li>
         <li><a href="lehrmittel-planungshilfen.html">Lehrmittel &amp; Planungshilfen</a></li>
-        <li class="sub"><a href="planungshilfen.html" aria-current="page">Planungshilfen</a></li>
         <li><a href="literatur-impressum.html">Literatur &amp; Impressum</a></li>
       </ul>
-    </details>
-  </nav>
-  <main id="main">
-    <h1>Planungshilfen TTG / Gestalten andere PH's</h1>
+    </nav>
+  </details>
+  <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
+</header>
+<div class="banner banner-grau">
+  <h1>Planungshilfen TTG / Gestalten andere PH's</h1>
+</div>
+<main id="main">
+  <div class="inhalt">
 
-    <h2 id="phzh">PHZH TTG</h2>
+    <details class="abschnitt" id="phzh">
+      <summary>PHZH TTG</summary>
+      <div class="abschnitt-inhalt">
     <p>Die Planungshilfe der PHZH folgt dem LP21-TTG-Aufbau mit farblicher Kodierung (Blau: Wahrnehmung und Kommunikation; Rot: Prozesse und Produkte; Grün: Kontexte und Orientierung). Strukturelle Merkmale:</p>
     <ul>
       <li>«Wahrnehmung und Kommunikation bildet den Einstieg und den Abschluss, zieht sich mit Dokumentieren, formativer Begleitung und Zwischenpräsentationen über das ganze Lernarrangement.»</li>
@@ -48,7 +48,12 @@
     </ul>
     <p>Zusätzlich wird ein <a href="https://drive.google.com/file/d/1zV3aLI6YUPa9WYuZDFZIf0t7uqKVoJET/view?usp=drive_link">Hilfsdokument zu Kompetenzen</a> bereitgestellt.</p>
 
-    <h2 id="fhnw">PH FHNW TTG</h2>
+      </div>
+    </details>
+
+    <details class="abschnitt" id="fhnw">
+      <summary>PH FHNW TTG</summary>
+      <div class="abschnitt-inhalt">
     <p>Das Modell nutzt eine Kreisdarstellung: äusserer Kreis = Rahmenaufgabe (übergeordnete Aufgabenstellung), innere Kreise = didaktische Bausteine (Teilaufgaben). Leitprinzipien: Designprozess, Portfolioarbeit/Dokumentieren, didaktische Hinweise.</p>
     <p>Die Rahmenaufgabe enthält:</p>
     <ul>
@@ -64,13 +69,21 @@
       <li>Auswertung (Portfolio, formative/summative Beurteilung)</li>
     </ul>
 
-    <h2 id="phsg">PHSG Gestalten</h2>
+      </div>
+    </details>
+
+    <details class="abschnitt" id="phsg">
+      <summary>PHSG Gestalten</summary>
+      <div class="abschnitt-inhalt">
     <p>Das Planungsmodell der PHSG für den Fachbereich Gestalten gliedert Aufgaben in vier Phasen mit beschreibender Darstellung der Phasenabsichten.</p>
+
+      </div>
+    </details>
 
     <footer class="site-foot">
       <p>Planungstool TTG · Andreas Stettler &amp; Karin Hodel · <a href="literatur-impressum.html#impressum">Impressum</a></p>
     </footer>
+  </div>
   </main>
-</div>
 </body>
 </html>

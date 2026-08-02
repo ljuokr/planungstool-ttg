@@ -10,16 +10,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
-    <p class="tagline">Makroplanung eines Unterrichtsvorhabens im Textilen und Technischen Gestalten</p>
-  </div>
-</header>
-<div class="layout">
-  <nav class="sitenav" aria-label="Hauptnavigation">
-    <details open>
-      <summary>Menü</summary>
+<header class="topbar">
+  <details class="nav-drawer">
+    <summary aria-label="Navigation"><span class="icon" aria-hidden="true"></span></summary>
+    <nav aria-label="Hauptnavigation">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="inhaltsverzeichnis.html">Inhaltsverzeichnis</a></li>
@@ -31,15 +25,21 @@
         <li><a href="einfuehrung.html">Einführung</a></li>
         <li><a href="planungsprodukte.html">Planungsprodukte</a></li>
         <li><a href="lehrmittel-planungshilfen.html">Lehrmittel &amp; Planungshilfen</a></li>
-        <li class="sub"><a href="planungshilfen.html">Planungshilfen</a></li>
         <li><a href="literatur-impressum.html" aria-current="page">Literatur &amp; Impressum</a></li>
       </ul>
-    </details>
-  </nav>
-  <main id="main">
-    <h1>Literatur &amp; Impressum</h1>
+    </nav>
+  </details>
+  <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
+</header>
+<div class="banner banner-grau">
+  <h1>Literaturverzeichnis &amp; Impressum</h1>
+</div>
+<main id="main">
+  <div class="inhalt">
 
-    <h2 id="fachliteratur">Fachliteratur TTG</h2>
+    <details class="abschnitt" id="fachliteratur">
+      <summary>Fachliteratur TTG</summary>
+      <div class="abschnitt-inhalt">
     <ul>
       <li>Berner, Nicole &amp; Rieder, Christine (2017). Fachdidaktik Kunst und Design: Lehren und Lernen mit Portfolios. Bern: Haupt.</li>
       <li>Eichelberger, Elisabeth (2021). Weiter im Fach. Textiles Gestalten erkenntnis- und lernendenorientiert unterrichten. 2. Auflage (1. Auflage 2014).</li>
@@ -50,7 +50,12 @@
       <li>Stettler, Andreas (2023). Textiles und Technisches Gestalten unterrichten. Bern: hep.</li>
     </ul>
 
-    <h2 id="allgemeine-didaktik">Allgemeine Didaktik &amp; Fachdidaktik andere Fächer</h2>
+      </div>
+    </details>
+
+    <details class="abschnitt" id="allgemeine-didaktik">
+      <summary>Allgemeine Didaktik &amp; Fachdidaktik andere Fächer</summary>
+      <div class="abschnitt-inhalt">
     <ul>
       <li>Aprea, Carmen (2014). Unterrichtsplanung als Designaufgabe. Journal für LehrerInnenbildung. Planungskompetenz. Bd. 4 (14), S. 47-50.</li>
       <li>Berner, Hans; Isler, Rudolf &amp; Weidinger, Wiltrud (2018). Einfach gut unterrichten. Bern: hep, der bildungsverlag.</li>
@@ -67,7 +72,12 @@
       <li>Tänzer, Sandra; Lauterbach, Roland; Blumberg, Eva; Grittner, Frauke; Lange, Jochen et al. (2020). Sachunterricht begründet planen: das Prozessmodell Generativer Unterrichtsplanung Sachunterricht (GUS) und seine Grundlagen (2., vollständig überarbeitete Auflage). Bad Heilbrunn: Verlag Julius Klinkhardt.</li>
     </ul>
 
-    <h2 id="planungsmodelle">Planungsmodelle (andere PH's)</h2>
+      </div>
+    </details>
+
+    <details class="abschnitt" id="planungsmodelle">
+      <summary>Planungsmodelle (andere PH's)</summary>
+      <div class="abschnitt-inhalt">
     <ul>
       <li><a href="https://www.fhnw.ch/plattformen/praxisportal-prim/wp-content/uploads/sites/107/Phasenmodell_Unterrichtsplanung_Broschuere_191218.pdf">FHNW: Phasenmodell Unterrichtsplanung (PDF)</a></li>
       <li><a href="https://www.phsz.ch/fileadmin/user_upload/Ausbildung/Bachelor/Dateien/PHSZ-Fachdossier-Kompetenzorientierte-Unterrichtsplanung.pdf">PHSZ: Fachdossier Kompetenzorientierte Unterrichtsplanung (PDF)</a></li>
@@ -75,7 +85,15 @@
       <li>IPS PHBern (folgt)</li>
     </ul>
 
-    <h2 id="abbildungsverzeichnis">Abbildungsverzeichnis</h2>
+      </div>
+    </details>
+
+    <details class="abschnitt" id="impressum">
+      <summary>Impressum &amp; Abbildungsverzeichnis</summary>
+      <div class="abschnitt-inhalt">
+        <p>Autorenschaft: Andreas Stettler &amp; Karin Hodel, Juli 2026.</p>
+        <p>Diese Website ist der eigenständige Nachbau des auf Google Sites publizierten <a href="https://sites.google.com/view/planungstool-ttg-is1/home">Planungstools TTG</a> (inhaltlicher Stand: 1. August 2026). Die Google Site bleibt vorerst die inhaltliche Referenz.</p>
+        <h3 id="abbildungsverzeichnis">Abbildungsverzeichnis</h3>
     <ol>
       <li>PHBern. Modell Makroplanung (in Arbeit) (unveröffentlicht). Institut Sekundarstufe 1 (IS1), Pädagogische Hochschule Bern. Auf dieser Website als eigene Neuzeichnung (SVG) dargestellt.</li>
       <li>Stettler, Andreas (2022). Präsentationsfolien Langfristige Unterrichtsplanung TTG (unveröffentlicht). Institut IS1, PHBern.</li>
@@ -91,14 +109,13 @@
       <p>Mit Ausnahme der neu gezeichneten Abb. 1 sind die Abbildungen auf dieser Website zurzeit als beschriftete Platzhalter gesetzt, bis die Bildrechte für eine öffentliche Publikation geklärt sind. Die Originale sind auf der Google Site einsehbar.</p>
     </div>
 
-    <h2 id="impressum">Impressum</h2>
-    <p>Autorenschaft: Andreas Stettler &amp; Karin Hodel, Juli 2026.</p>
-    <p>Diese Website ist der eigenständige Nachbau des auf Google Sites publizierten <a href="https://sites.google.com/view/planungstool-ttg-is1/home">Planungstools TTG</a> (inhaltlicher Stand: 1. August 2026). Die Google Site bleibt vorerst die inhaltliche Referenz.</p>
+      </div>
+    </details>
 
     <footer class="site-foot">
       <p>Planungstool TTG · Andreas Stettler &amp; Karin Hodel · Impressum</p>
     </footer>
+  </div>
   </main>
-</div>
 </body>
 </html>

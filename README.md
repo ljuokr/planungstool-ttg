@@ -90,7 +90,11 @@ Die Navigationsliste (`<nav class="sitenav">...</nav>`) steht identisch in allen
 
 ### Farben ändern
 
-Alle Farben sind in `assets/style.css` ganz oben im Block `:root` definiert (z.B. `--ac` für die Akzentfarbe). Eine Änderung dort wirkt auf die ganze Site. Kontrast beachten: WCAG AA ist das Mindestziel.
+Alle Farben sind in `assets/style.css` ganz oben im Block `:root` definiert (z.B. `--band-klaeren` für die Phasenfarbe Klären, die im Seitenbanner und im Inhaltsverzeichnis verwendet wird). Eine Änderung dort wirkt auf die ganze Site. Kontrast beachten: WCAG AA ist das Mindestziel.
+
+### Layout und Schrift
+
+Das Layout folgt bewusst der Original-Google-Site: Kopfleiste mit Hamburger-Menü (Drawer), farbige Phasen-Banner mit Versaltitel, eine zentrierte Inhaltsspalte (660px), Klapp-Abschnitte mit Haarlinie, Inhaltsverzeichnis mit vollflächigen Farbbändern. Die Original-Schrift Lato wird verwendet, falls lokal installiert; sonst greift eine Systemschrift. Bewusst wird kein Google-Fonts-Request eingebaut (Datenschutz); für einen 1:1-Look könnte Lato später als Datei ins Repo gelegt und per `@font-face` eingebunden werden.
 
 ## Abbildungen
 

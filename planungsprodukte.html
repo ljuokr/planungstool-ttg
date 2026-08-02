@@ -10,16 +10,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
-    <p class="tagline">Makroplanung eines Unterrichtsvorhabens im Textilen und Technischen Gestalten</p>
-  </div>
-</header>
-<div class="layout">
-  <nav class="sitenav" aria-label="Hauptnavigation">
-    <details open>
-      <summary>Menü</summary>
+<header class="topbar">
+  <details class="nav-drawer">
+    <summary aria-label="Navigation"><span class="icon" aria-hidden="true"></span></summary>
+    <nav aria-label="Hauptnavigation">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="inhaltsverzeichnis.html">Inhaltsverzeichnis</a></li>
@@ -31,20 +25,31 @@
         <li><a href="einfuehrung.html">Einführung</a></li>
         <li><a href="planungsprodukte.html" aria-current="page">Planungsprodukte</a></li>
         <li><a href="lehrmittel-planungshilfen.html">Lehrmittel &amp; Planungshilfen</a></li>
-        <li class="sub"><a href="planungshilfen.html">Planungshilfen</a></li>
         <li><a href="literatur-impressum.html">Literatur &amp; Impressum</a></li>
       </ul>
-    </details>
-  </nav>
-  <main id="main">
-    <h1>Planungsprodukte</h1>
+    </nav>
+  </details>
+  <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
+</header>
+<div class="banner banner-grau">
+  <h1>Planungsprodukte</h1>
+</div>
+<main id="main">
+  <div class="inhalt">
 
-    <p class="ziel"><strong>Ziel:</strong> Mögliche Struktur der Planungsprodukte skizzieren und Wahl von Format / Medium.</p>
+    <p class="ziel">Ziel: Mögliche Struktur der Planungsprodukte skizzieren und Wahl von Format / Medium.</p>
 
-    <h2 id="uebersicht">Übersicht Planungsprodukte</h2>
+    <details class="abschnitt" id="uebersicht">
+      <summary>Übersicht Planungsprodukte</summary>
+      <div class="abschnitt-inhalt">
     <p>Der Planungsprozess generiert Produkte für Lehrpersonen und Schüler:innen. Für die Makroplanung TTG entstehen zwei Hauptprodukte: das Dossier (für Schüler:innen) und die Planungsunterlagen (für Lehrpersonen), beide begleitet von einem didaktischen Kommentar mit Hintergrundinformationen und methodisch-didaktischen Überlegungen.</p>
 
-    <h2 id="lehrpersonen">Planungsprodukte für Lehrpersonen</h2>
+      </div>
+    </details>
+
+    <details class="abschnitt" id="lehrpersonen">
+      <summary>Planungsprodukte für Lehrpersonen</summary>
+      <div class="abschnitt-inhalt">
     <p>Planungsunterlagen enthalten:</p>
     <ul>
       <li>A Situationsanalyse</li>
@@ -64,7 +69,12 @@
       <li>6 Reflexion Fachspezifische Methoden (optional)</li>
     </ul>
 
-    <h2 id="lernende">Planungsprodukte für Lernende (Dossier)</h2>
+      </div>
+    </details>
+
+    <details class="abschnitt" id="lernende">
+      <summary>Planungsprodukte für Lernende</summary>
+      <div class="abschnitt-inhalt">
     <p>Elemente:</p>
     <ul>
       <li>Titel (prägnant, einprägsam)</li>
@@ -77,10 +87,13 @@
     </ul>
     <p>Hinweise zur Gestaltung: «Das Potenzial von Aufgaben wird ferner durch die inhaltliche und optische Gestaltung zielführend unterstützt», mit Fokus auf genderneutrale Darstellung und gezielte Bildeinbindung. Als Formate sind Textdokumente ebenso wie digitale Präsentationen oder Kollaborations-Tools möglich. Die Planungsprodukte dienen als Orientierungsraster für Praktika und Teamteaching. Frühe Erprobung wird empfohlen, um Probleme zu erkennen.</p>
 
+      </div>
+    </details>
+
     <footer class="site-foot">
       <p>Planungstool TTG · Andreas Stettler &amp; Karin Hodel · <a href="literatur-impressum.html#impressum">Impressum</a></p>
     </footer>
+  </div>
   </main>
-</div>
 </body>
 </html>

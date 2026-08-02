@@ -10,16 +10,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
-    <p class="tagline">Makroplanung eines Unterrichtsvorhabens im Textilen und Technischen Gestalten</p>
-  </div>
-</header>
-<div class="layout">
-  <nav class="sitenav" aria-label="Hauptnavigation">
-    <details open>
-      <summary>Menü</summary>
+<header class="topbar">
+  <details class="nav-drawer">
+    <summary aria-label="Navigation"><span class="icon" aria-hidden="true"></span></summary>
+    <nav aria-label="Hauptnavigation">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="inhaltsverzeichnis.html">Inhaltsverzeichnis</a></li>
@@ -31,18 +25,24 @@
         <li><a href="einfuehrung.html">Einführung</a></li>
         <li><a href="planungsprodukte.html">Planungsprodukte</a></li>
         <li><a href="lehrmittel-planungshilfen.html">Lehrmittel &amp; Planungshilfen</a></li>
-        <li class="sub"><a href="planungshilfen.html">Planungshilfen</a></li>
         <li><a href="literatur-impressum.html">Literatur &amp; Impressum</a></li>
       </ul>
-    </details>
-  </nav>
-  <main id="main">
-    <h1>Entwerfen</h1>
+    </nav>
+  </details>
+  <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
+</header>
+<div class="banner banner-entwerfen">
+  <h1>Entwerfen</h1>
+</div>
+<main id="main">
+  <div class="inhalt">
 
-    <p class="ziel"><strong>Ziel:</strong> Planungsprodukte für Lernende erarbeiten. Planungsprodukt für Lehrpersonen ergänzen.</p>
+    <p class="ziel">Ziel: Planungsprodukte für Lernende erarbeiten. Planungsprodukt für Lehrpersonen ergänzen.</p>
 
-    <h2>Übersicht Entwerfen</h2>
-    <p>In der Planungsphase Entwerfen wird es konkret, denn die Lernaktivitäten werden entworfen und entwickelt. Es entstehen ein Dossier für Lernende und die Planungsunterlagen für Lehrpersonen werden weiter ergänzt (&gt; <a href="planungsprodukte.html">Planungsprodukte</a>).</p>
+    <details class="abschnitt" id="uebersicht">
+      <summary>Übersicht Entwerfen</summary>
+      <div class="abschnitt-inhalt">
+        <p>In der Planungsphase Entwerfen wird es konkret, denn die Lernaktivitäten werden entworfen und entwickelt. Es entstehen ein Dossier für Lernende und die Planungsunterlagen für Lehrpersonen werden weiter ergänzt (&gt; <a href="planungsprodukte.html">Planungsprodukte</a>).</p>
     <p>Im TTG werden Unterrichtsvorhaben in der Regel durch Aufgaben entlang des Designprozesses strukturiert (vgl. Berner et. al. 2021, S. 9). Eine übergeordnete Aufgabenstellung fasst das Unterrichtsvorhaben ein. Zu den einzelnen Phasen des Designprozesses werden Teilaufgaben entworfen. In der Kreisdarstellung (Abb. 4) visualisiert der äussere Kreis die übergeordnete Aufgabenstellung und die Ovale im Innern die Teilaufgaben.</p>
     <figure class="abb platzhalter">
       <div class="abb-box">Platzhalter: Original-Abbildung folgt nach Klärung der Bildrechte</div>
@@ -51,6 +51,8 @@
     <div class="hinweis">
       <p><strong>Hinweis:</strong> In dieser Planungsphase bezieht sich das «Mögliche Vorgehen» auf alle Abschnitte und wird separat ausgeführt (siehe unten).</p>
     </div>
+      </div>
+    </details>
 
     <details class="abschnitt" id="aufgaben">
       <summary>Aufgaben</summary>
@@ -168,7 +170,7 @@
     <footer class="site-foot">
       <p>Planungstool TTG · Andreas Stettler &amp; Karin Hodel · <a href="literatur-impressum.html#impressum">Impressum</a></p>
     </footer>
+  </div>
   </main>
-</div>
 </body>
 </html>

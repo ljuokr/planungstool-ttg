@@ -10,16 +10,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
-    <p class="tagline">Makroplanung eines Unterrichtsvorhabens im Textilen und Technischen Gestalten</p>
-  </div>
-</header>
-<div class="layout">
-  <nav class="sitenav" aria-label="Hauptnavigation">
-    <details open>
-      <summary>Menü</summary>
+<header class="topbar">
+  <details class="nav-drawer">
+    <summary aria-label="Navigation"><span class="icon" aria-hidden="true"></span></summary>
+    <nav aria-label="Hauptnavigation">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="inhaltsverzeichnis.html">Inhaltsverzeichnis</a></li>
@@ -31,18 +25,26 @@
         <li><a href="einfuehrung.html">Einführung</a></li>
         <li><a href="planungsprodukte.html">Planungsprodukte</a></li>
         <li><a href="lehrmittel-planungshilfen.html">Lehrmittel &amp; Planungshilfen</a></li>
-        <li class="sub"><a href="planungshilfen.html">Planungshilfen</a></li>
         <li><a href="literatur-impressum.html">Literatur &amp; Impressum</a></li>
       </ul>
+    </nav>
+  </details>
+  <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
+</header>
+<div class="banner banner-entscheiden">
+  <h1>Entscheiden</h1>
+</div>
+<main id="main">
+  <div class="inhalt">
+
+    <p class="ziel">Ziel: Inhalte, Kompetenzen, Lernziele und Beurteilungsform festlegen.</p>
+
+    <details class="abschnitt" id="uebersicht">
+      <summary>Übersicht Entscheiden</summary>
+      <div class="abschnitt-inhalt">
+        <p>Viele Entscheidungen des Unterrichts werden bewusst oder unbewusst im Planungsprozess getroffen. An dieser Stelle geht es darum, sich diesen Entscheidungen bewusst zu werden. Gestützt auf die Ergebnisse der Planungsphase <a href="phase-klaeren.html">Klären</a> soll entschieden werden, welcher Lerngegenstand basierend auf welchen Kompetenzen des Lehrplans bearbeitet werden soll. Parallel dazu werden Lernziele von den Kompetenzen abgeleitet und die Form der Beurteilung festgelegt.</p>
+      </div>
     </details>
-  </nav>
-  <main id="main">
-    <h1>Entscheiden</h1>
-
-    <p class="ziel"><strong>Ziel:</strong> Inhalte, Kompetenzen, Lernziele und Beurteilungsform festlegen.</p>
-
-    <h2>Übersicht Entscheiden</h2>
-    <p>Viele Entscheidungen des Unterrichts werden bewusst oder unbewusst im Planungsprozess getroffen. An dieser Stelle geht es darum, sich diesen Entscheidungen bewusst zu werden. Gestützt auf die Ergebnisse der Planungsphase <a href="phase-klaeren.html">Klären</a> soll entschieden werden, welcher Lerngegenstand basierend auf welchen Kompetenzen des Lehrplans bearbeitet werden soll. Parallel dazu werden Lernziele von den Kompetenzen abgeleitet und die Form der Beurteilung festgelegt.</p>
 
     <details class="abschnitt" id="lerngegenstand">
       <summary>Lerngegenstand</summary>
@@ -115,7 +117,7 @@
     <footer class="site-foot">
       <p>Planungstool TTG · Andreas Stettler &amp; Karin Hodel · <a href="literatur-impressum.html#impressum">Impressum</a></p>
     </footer>
+  </div>
   </main>
-</div>
 </body>
 </html>

@@ -10,16 +10,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
-    <p class="tagline">Makroplanung eines Unterrichtsvorhabens im Textilen und Technischen Gestalten</p>
-  </div>
-</header>
-<div class="layout">
-  <nav class="sitenav" aria-label="Hauptnavigation">
-    <details open>
-      <summary>Menü</summary>
+<header class="topbar">
+  <details class="nav-drawer">
+    <summary aria-label="Navigation"><span class="icon" aria-hidden="true"></span></summary>
+    <nav aria-label="Hauptnavigation">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="inhaltsverzeichnis.html">Inhaltsverzeichnis</a></li>
@@ -31,15 +25,21 @@
         <li><a href="einfuehrung.html">Einführung</a></li>
         <li><a href="planungsprodukte.html">Planungsprodukte</a></li>
         <li><a href="lehrmittel-planungshilfen.html" aria-current="page">Lehrmittel &amp; Planungshilfen</a></li>
-        <li class="sub"><a href="planungshilfen.html">Planungshilfen</a></li>
         <li><a href="literatur-impressum.html">Literatur &amp; Impressum</a></li>
       </ul>
-    </details>
-  </nav>
-  <main id="main">
-    <h1>Lehrmittel &amp; Planungshilfen</h1>
+    </nav>
+  </details>
+  <a class="brand" href="index.html">PLANUNGSTOOL TTG</a>
+</header>
+<div class="banner banner-grau">
+  <h1>Lehrmittel &amp; Planungshilfen</h1>
+</div>
+<main id="main">
+  <div class="inhalt">
 
-    <h2 id="lehrmittel">TTG Lehrmittel &amp; Unterrichtsmaterialien</h2>
+    <details class="abschnitt" id="lehrmittel">
+      <summary>TTG Lehrmittel &amp; Unterrichtsmaterialien</summary>
+      <div class="abschnitt-inhalt">
     <ul>
       <li><strong><a href="https://www.tud.ch/">Technik &amp; Design (TuD)</a>:</strong> Empfohlenes Lehrmittel des Kt. Bern; Grundlagenband, Handbücher für Lehrpersonen, Lernhefte, Webseite, App. <a href="https://www.tud.ch/erklaervideo/">Erklärvideos</a>.</li>
       <li><strong><a href="https://www.do-it-werkstatt.ch/">Do-it-Werkstatt</a>:</strong> Thomas Stuber; Aufgaben und Unterrichtshilfen zur Förderung des Technikverständnisses.</li>
@@ -51,7 +51,12 @@
       <li><strong>Werkfelder:</strong> Altes Zürcher Lehrmittel (Speiser Niggli Verena, Sinner Marianne, Lunin Serge; 2004, 2. Auflage).</li>
     </ul>
 
-    <h2 id="tud-faechernet">Planungshilfen TuD &amp; Fächernet</h2>
+      </div>
+    </details>
+
+    <details class="abschnitt" id="tud-faechernet">
+      <summary>Planungshilfen TuD &amp; Fächernet</summary>
+      <div class="abschnitt-inhalt">
     <ul>
       <li><strong><a href="https://www.tud.ch/lehrhilfen/">TuD Lehrhilfen</a>:</strong> Unterrichtsverfahren S. 223-230, Kompetenzen S. 232-235, Beurteilung S. 236-249.</li>
       <li><strong><a href="https://www.tud.ch/lernhilfen/">TuD Lernhilfen</a>:</strong> Planung und Begutachtung S. 4-21, mit DOCX-Dokumenten.</li>
@@ -61,14 +66,22 @@
       <p>Inhalte aus TuD und Fächernet ergänzend, teilweise überschneidend (bei beiden Autor/Mitautor Thomas Stuber).</p>
     </div>
 
-    <h2 id="andere-phs">Planungshilfen TTG / Gestalten andere PH's</h2>
+      </div>
+    </details>
+
+    <details class="abschnitt" id="andere-phs">
+      <summary>Planungshilfen TTG/Gestalten andere PH's</summary>
+      <div class="abschnitt-inhalt">
     <p>Eine grafische Darstellung kann Orientierung bei der Strukturierung durch Aufgaben bieten und kommen vor allem bei der Phase <a href="phase-entwerfen.html">Entwerfen</a> zum Einsatz.</p>
     <p>&gt; Zur Unterseite <a href="planungshilfen.html">Planungshilfen</a> (PHZH, PH FHNW, PHSG)</p>
+
+      </div>
+    </details>
 
     <footer class="site-foot">
       <p>Planungstool TTG · Andreas Stettler &amp; Karin Hodel · <a href="literatur-impressum.html#impressum">Impressum</a></p>
     </footer>
+  </div>
   </main>
-</div>
 </body>
 </html>

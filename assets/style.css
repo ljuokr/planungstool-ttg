@@ -1,26 +1,33 @@
 /* ============================================================
    Planungstool TTG - gemeinsames Stylesheet
+   Layout angelehnt an die Original-Google-Site (Lato, Hamburger-
+   Navigation, farbige Phasen-Banner, minimale Klapp-Abschnitte).
    Farben und Grundwerte nur über die Variablen in :root ändern.
    ============================================================ */
 
 :root {
-  --bg: #ffffff;        /* Seitenhintergrund */
-  --bg-soft: #f4f6f8;   /* leicht abgesetzte Flächen */
-  --fg: #24303a;        /* Textfarbe */
-  --muted: #55626e;     /* Nebentext, ca. 6.3:1 auf --bg */
-  --ac: #2f6a8d;        /* Akzentfarbe, ca. 5.9:1 auf --bg (WCAG AA) */
-  --ac-dunkel: #24536f; /* Hover und aktive Zustände */
-  --ac-soft: #e9f0f4;   /* helle Akzentfläche */
-  --line: #d8dee3;      /* Rahmen und Trennlinien */
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: #5f5f5f;            /* Nebentext */
+  --line: #9a9a9a;             /* Trennlinien unter Abschnittstiteln */
+  /* Phasenfarben (Banner und Inhaltsverzeichnis-Bänder) */
+  --band-klaeren: #6a5f60;     /* dunkles Taupe, weisse Schrift */
+  --band-entscheiden: #ddc8da; /* helles Lila */
+  --band-entwerfen: #ebc793;   /* Apricot */
+  --band-konkretisieren: #f3ec83; /* Gelb */
+  --band-realisieren: #bab188; /* Oliv */
+  --band-grau: #e2e2e2;        /* neutrale Banner (Einführung etc.) */
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: "Source Sans 3", "Source Sans Pro", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  /* Original nutzt Lato (Google Fonts). Ohne externen Font-Request:
+     lokales Lato falls installiert, sonst nächstliegende Systemschrift. */
+  font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
   color: var(--fg);
   background: var(--bg);
 }
@@ -30,200 +37,242 @@ body {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--ac);
+  background: #000;
   color: #fff;
   padding: 0.5rem 1rem;
-  z-index: 10;
+  z-index: 40;
 }
 .skip:focus { left: 0; }
 
-/* --- Kopfbereich --- */
-.site-head {
-  border-bottom: 3px solid var(--ac);
+/* --- Kopfleiste wie im Original: Hamburger + Titel --- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
   background: var(--bg);
-}
-.site-head-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1.1rem 1.25rem 0.9rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid #e8e8e8;
 }
 .brand {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 900;
+  font-size: 21px;
   letter-spacing: 0.06em;
-  color: var(--ac);
+  text-transform: uppercase;
+  color: var(--fg);
   text-decoration: none;
 }
-.brand:hover, .brand:focus { color: var(--ac-dunkel); text-decoration: underline; }
-.tagline {
-  margin: 0.15rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
+.brand:hover, .brand:focus { text-decoration: underline; }
 
-/* --- Grundlayout: Navigation links, Inhalt rechts --- */
-.layout {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
-  display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
-  gap: 2.5rem;
-  align-items: start;
+/* --- Navigation als Drawer (Hamburger), ohne JS bedienbar --- */
+.nav-drawer > summary {
+  list-style: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  position: relative;
+  z-index: 35;
 }
+.nav-drawer > summary::-webkit-details-marker { display: none; }
+.nav-drawer > summary:hover, .nav-drawer > summary:focus { background: #eee; }
+/* Burger-Icon aus drei Balken */
+.nav-drawer > summary .icon {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #202020;
+  box-shadow: 0 -6px 0 #202020, 0 6px 0 #202020;
+}
+/* Offen: Balken werden zum X */
+.nav-drawer[open] > summary .icon {
+  background: transparent;
+  box-shadow: none;
+}
+.nav-drawer[open] > summary .icon::before,
+.nav-drawer[open] > summary .icon::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 19px;
+  width: 20px;
+  height: 2px;
+  background: #202020;
+}
+.nav-drawer[open] > summary .icon::before { transform: rotate(45deg); }
+.nav-drawer[open] > summary .icon::after { transform: rotate(-45deg); }
 
-/* --- Navigation --- */
-.sitenav { position: sticky; top: 1rem; }
-.sitenav summary { display: none; } /* Menü-Knopf nur auf schmalen Bildschirmen */
-.sitenav ul {
+/* Abdunkelung hinter dem offenen Drawer */
+.nav-drawer[open]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 25;
+}
+.nav-drawer > nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(300px, 85vw);
+  background: #fff;
+  z-index: 30;
+  overflow-y: auto;
+  padding: 3.6rem 0 1.5rem;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.25);
+}
+.nav-drawer ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.sitenav li { margin: 0; }
-.sitenav a {
+.nav-drawer li { margin: 0; }
+.nav-drawer a {
   display: block;
-  padding: 0.35rem 0.6rem;
-  border-radius: 6px;
-  color: var(--fg);
+  padding: 0.5rem 1.6rem;
+  color: #202020;
+  font-size: 16px;
   text-decoration: none;
 }
-.sitenav a:hover, .sitenav a:focus { background: var(--ac-soft); color: var(--ac-dunkel); }
-.sitenav a[aria-current="page"] {
-  background: var(--ac);
-  color: #fff;
-  font-weight: 600;
-}
-/* Eingerückte Punkte wie im Original (Phasen und Unterseiten) */
-.sitenav li.phase > a, .sitenav li.sub > a { padding-left: 1.6rem; }
-.sitenav li.sub > a { font-size: 0.95rem; }
+.nav-drawer a:hover, .nav-drawer a:focus { background: #f0f0f0; }
+/* Phasen-Punkte wie im Original mit vorangestelltem Punkt */
+.nav-drawer li.phase > a::before { content: "\2022\00a0"; }
+.nav-drawer a[aria-current="page"] { font-weight: 700; }
 
-/* --- Inhalt --- */
-main { min-width: 0; max-width: 72ch; }
-h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 1rem; color: var(--ac-dunkel); }
-h2 { font-size: 1.35rem; margin: 2rem 0 0.6rem; }
-h3 { font-size: 1.1rem; margin: 1.4rem 0 0.4rem; }
-a { color: var(--ac); }
-a:hover, a:focus { color: var(--ac-dunkel); }
-ul, ol { padding-left: 1.4rem; }
-li { margin: 0.2rem 0; }
+/* --- Farbiges Seitenbanner mit Titel --- */
+.banner { background: var(--band-grau); }
+.banner h1,
+main > h1 {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 2.4rem 1rem 2.2rem;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--fg);
+}
+main > h1 { padding-bottom: 0.4rem; }
+.banner-klaeren { background: var(--band-klaeren); }
+.banner-klaeren h1 { color: #fff; }
+.banner-entscheiden { background: var(--band-entscheiden); }
+.banner-entwerfen { background: var(--band-entwerfen); }
+.banner-konkretisieren { background: var(--band-konkretisieren); }
+.banner-realisieren { background: var(--band-realisieren); }
+
+/* --- Inhalt: eine zentrierte Spalte wie im Original --- */
+main { min-width: 0; }
+.inhalt {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 2rem;
+}
+h2 { font-size: 21px; font-weight: 700; margin: 1.8rem 0 0.5rem; }
+h3 { font-size: 18px; font-weight: 700; margin: 1.3rem 0 0.35rem; }
+a { color: inherit; text-decoration: underline; }
+a:hover, a:focus { color: var(--muted); }
+ul, ol { padding-left: 1.3rem; }
+li { margin: 0.15rem 0; }
 blockquote {
-  margin: 1rem 0;
-  padding: 0.6rem 1rem;
-  border-left: 4px solid var(--line);
-  background: var(--bg-soft);
-  font-style: italic;
+  margin: 1rem 0 1rem 0.2rem;
+  padding-left: 1rem;
+  border-left: 3px solid #cfcfcf;
 }
 blockquote p { margin: 0.3rem 0; }
 
-/* --- Ziel-Box am Seitenanfang --- */
-.ziel {
-  border-left: 4px solid var(--ac);
-  background: var(--ac-soft);
-  padding: 0.7rem 1rem;
-  border-radius: 0 8px 8px 0;
-  margin: 0 0 1.5rem;
-}
+/* Ziel-Zeile und Hinweise: schlichter Text wie im Original */
+.ziel { margin: 0.4rem 0 1.6rem; }
+.hinweis { margin: 1rem 0; }
 
-/* --- Hinweis-Box --- */
-.hinweis {
-  border: 1px solid var(--line);
-  background: var(--bg-soft);
-  border-radius: 8px;
-  padding: 0.7rem 1rem;
-  margin: 1rem 0;
-}
-.hinweis p { margin: 0.3rem 0; }
-
-/* --- Klappbare Abschnitte --- */
-details.abschnitt {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  margin: 0.9rem 0;
-  background: var(--bg);
-}
+/* --- Klappbare Abschnitte im Google-Sites-Stil:
+       fetter Titel, Chevron rechts, Haarlinie darunter --- */
+details.abschnitt { margin: 1.6rem 0; }
 details.abschnitt > summary {
-  cursor: pointer;
-  padding: 0.75rem 1rem;
-  font-weight: 600;
-  font-size: 1.1rem;
-  color: var(--ac-dunkel);
-  border-radius: 10px;
   list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  font-size: 19px;
+  padding: 0.3rem 0 0.85rem;
+  border-bottom: 1px solid var(--line);
 }
 details.abschnitt > summary::-webkit-details-marker { display: none; }
-details.abschnitt > summary::before {
-  content: "\25B8"; /* Dreieck nach rechts */
-  display: inline-block;
-  margin-right: 0.55rem;
-  color: var(--ac);
+details.abschnitt > summary:hover, details.abschnitt > summary:focus { color: #333; }
+/* Chevron aus zwei Kanten, dreht beim Öffnen */
+details.abschnitt > summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-right: 2px solid #444;
+  border-bottom: 2px solid #444;
+  transform: rotate(45deg) translateY(-3px);
   transition: transform 0.15s ease;
 }
-details.abschnitt[open] > summary::before { transform: rotate(90deg); }
-details.abschnitt > summary:hover, details.abschnitt > summary:focus { background: var(--ac-soft); }
-details.abschnitt[open] > summary { border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
-.abschnitt-inhalt { padding: 0.25rem 1.1rem 1rem; }
+details.abschnitt[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+.abschnitt-inhalt { padding: 0.9rem 0 0.4rem; }
 
-/* --- Block "Mögliches Vorgehen" --- */
-.vorgehen {
-  background: var(--bg-soft);
-  border-left: 4px solid var(--ac);
-  border-radius: 0 8px 8px 0;
-  padding: 0.6rem 1rem 0.8rem;
-  margin: 1.2rem 0 0.3rem;
+/* "Mögliches Vorgehen": schlichter Untertitel-Block */
+.vorgehen { margin: 1.3rem 0 0.3rem; }
+.vorgehen > h3, .vorgehen > h4 { margin: 0 0 0.35rem; font-size: 18px; }
+
+/* --- Inhaltsverzeichnis: volle Farbbänder pro Gruppe --- */
+.band { padding: 2.2rem 0 2.6rem; }
+.band-inner { max-width: 660px; margin: 0 auto; padding: 0 1rem; }
+.band h2 {
+  font-size: 28px;
+  margin: 0 0 0.7rem;
 }
-.vorgehen > h3, .vorgehen > h4 { margin: 0.2rem 0 0.5rem; font-size: 1rem; color: var(--ac-dunkel); }
+.band h2 a { text-decoration: underline; }
+.band ul { list-style: none; margin: 0; padding: 0; }
+.band li { margin: 0.35rem 0; }
+.band-klaeren { background: var(--band-klaeren); color: #fff; }
+.band-klaeren a { color: #fff; }
+.band-entscheiden { background: var(--band-entscheiden); }
+.band-entwerfen { background: var(--band-entwerfen); }
+.band-grau { background: var(--band-grau); }
+.band-weiss { background: var(--bg); }
 
 /* --- Abbildungen und Platzhalter --- */
-figure.abb { margin: 1.5rem 0; }
+figure.abb { margin: 1.6rem 0; }
 figure.abb img { max-width: 100%; height: auto; }
-figure.abb figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
+figure.abb figcaption { font-size: 15px; color: #333; margin-top: 0.5rem; }
 figure.platzhalter .abb-box {
-  border: 2px dashed var(--line);
-  border-radius: 10px;
-  background: var(--bg-soft);
+  border: 2px dashed #bdbdbd;
+  border-radius: 6px;
+  background: #f6f6f6;
   color: var(--muted);
   padding: 2.2rem 1rem;
   text-align: center;
 }
 
-/* --- Fussbereich --- */
+/* --- Fussbereich (dezent, Original hat keinen) --- */
 .site-foot {
-  margin-top: 3rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.9rem;
+  margin-top: 2.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #e0e0e0;
+  font-size: 14px;
   color: var(--muted);
 }
 
-/* --- Schmale Bildschirme --- */
-@media (max-width: 800px) {
-  .layout { grid-template-columns: 1fr; gap: 1rem; padding-top: 1rem; }
-  .sitenav { position: static; }
-  .sitenav details {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 0.2rem 0.4rem;
-  }
-  .sitenav summary {
-    display: list-item;
-    cursor: pointer;
-    font-weight: 600;
-    padding: 0.4rem 0.5rem;
-    color: var(--ac-dunkel);
-  }
-}
-
-/* --- Druck: Navigation weg, Abschnitte offen und rahmenlos --- */
+/* --- Druck: Navigation weg, Banner ohne Farbe, Abschnitte offen --- */
 @media print {
-  .site-head, .sitenav, .skip, .site-foot { display: none; }
+  .topbar, .skip, .site-foot { display: none; }
   body { font-size: 11pt; color: #000; }
-  .layout { display: block; max-width: none; padding: 0; }
-  main { max-width: none; }
-  details.abschnitt, .hinweis { border: none; }
-  details.abschnitt > summary { padding-left: 0; border-bottom: 1px solid #000; }
-  details.abschnitt > summary::before { content: ""; margin: 0; }
-  .abschnitt-inhalt { padding: 0.25rem 0 1rem; }
+  .banner, .band { background: none !important; color: #000 !important; }
+  .banner h1 { color: #000 !important; padding: 0 0 0.5rem; }
+  .band-klaeren a { color: #000; }
+  details.abschnitt > summary::after { content: none; }
   a { color: #000; text-decoration: none; }
-  .ziel, .vorgehen { background: none; border-left: 3px solid #000; }
 }
