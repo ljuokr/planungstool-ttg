@@ -9,7 +9,7 @@
   --bg: #ffffff;
   --fg: #000000;
   --muted: #5f5f5f;            /* Nebentext */
-  --line: #9a9a9a;             /* Trennlinien unter Abschnittstiteln */
+  --line: #7a7a7a;             /* Trennlinien unter Abschnittstiteln */
   /* Phasenfarben (Banner und Inhaltsverzeichnis-Bänder) */
   --band-klaeren: #6a5f60;     /* dunkles Taupe, weisse Schrift */
   --band-entscheiden: #ddc8da; /* helles Lila */
@@ -27,7 +27,7 @@ body {
      lokales Lato falls installiert, sonst nächstliegende Systemschrift. */
   font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 18px;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--fg);
   background: var(--bg);
 }
@@ -53,7 +53,7 @@ body {
   align-items: center;
   gap: 0.9rem;
   background: var(--bg);
-  padding: 0.55rem 1rem;
+  padding: 0.7rem 1rem;
   border-bottom: 1px solid #e8e8e8;
 }
 .brand {
@@ -151,7 +151,7 @@ body {
 main > h1 {
   max-width: 660px;
   margin: 0 auto;
-  padding: 2.4rem 1rem 2.2rem;
+  padding: 3.1rem 1rem 2.9rem;
   font-size: 27px;
   font-weight: 900;
   letter-spacing: 0.045em;
@@ -159,7 +159,8 @@ main > h1 {
   line-height: 1.35;
   color: var(--fg);
 }
-main > h1 { padding-bottom: 0.4rem; }
+/* Home hat kein Banner: grössere Titelstufe wie im Original */
+main > h1 { font-size: 33px; padding: 2.6rem 1rem 0.6rem; }
 .banner-klaeren { background: var(--band-klaeren); }
 .banner-klaeren h1 { color: #fff; }
 .banner-entscheiden { background: var(--band-entscheiden); }
@@ -172,7 +173,7 @@ main { min-width: 0; }
 .inhalt {
   max-width: 660px;
   margin: 0 auto;
-  padding: 1.2rem 1rem 2rem;
+  padding: 1.7rem 1rem 2.5rem;
 }
 h2 { font-size: 21px; font-weight: 700; margin: 1.8rem 0 0.5rem; }
 h3 { font-size: 18px; font-weight: 700; margin: 1.3rem 0 0.35rem; }
@@ -193,7 +194,7 @@ blockquote p { margin: 0.3rem 0; }
 
 /* --- Klappbare Abschnitte im Google-Sites-Stil:
        fetter Titel, Chevron rechts, Haarlinie darunter --- */
-details.abschnitt { margin: 1.6rem 0; }
+details.abschnitt { margin: 3rem 0; }
 details.abschnitt > summary {
   list-style: none;
   cursor: pointer;
@@ -203,7 +204,7 @@ details.abschnitt > summary {
   gap: 1rem;
   font-weight: 700;
   font-size: 19px;
-  padding: 0.3rem 0 0.85rem;
+  padding: 0.3rem 0 1.1rem;
   border-bottom: 1px solid var(--line);
 }
 details.abschnitt > summary::-webkit-details-marker { display: none; }
@@ -212,27 +213,27 @@ details.abschnitt > summary:hover, details.abschnitt > summary:focus { color: #3
 details.abschnitt > summary::after {
   content: "";
   flex: none;
-  width: 9px;
-  height: 9px;
+  width: 12px;
+  height: 12px;
   margin-right: 4px;
-  border-right: 2px solid #444;
-  border-bottom: 2px solid #444;
-  transform: rotate(45deg) translateY(-3px);
+  border-right: 2px solid #5f6368;
+  border-bottom: 2px solid #5f6368;
+  transform: rotate(45deg) translateY(-4px);
   transition: transform 0.15s ease;
 }
 details.abschnitt[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
-.abschnitt-inhalt { padding: 0.9rem 0 0.4rem; }
+.abschnitt-inhalt { padding: 1.4rem 0 0.6rem; }
 
 /* "Mögliches Vorgehen": schlichter Untertitel-Block */
 .vorgehen { margin: 1.3rem 0 0.3rem; }
 .vorgehen > h3, .vorgehen > h4 { margin: 0 0 0.35rem; font-size: 18px; }
 
 /* --- Inhaltsverzeichnis: volle Farbbänder pro Gruppe --- */
-.band { padding: 2.2rem 0 2.6rem; }
+.band { padding: 3.2rem 0 3rem; }
 .band-inner { max-width: 660px; margin: 0 auto; padding: 0 1rem; }
 .band h2 {
-  font-size: 28px;
-  margin: 0 0 0.7rem;
+  font-size: 30px;
+  margin: 0 0 0.8rem;
 }
 .band h2 a { text-decoration: underline; }
 .band ul { list-style: none; margin: 0; padding: 0; }
@@ -247,6 +248,8 @@ details.abschnitt[open] > summary::after { transform: rotate(225deg) translateY(
 /* --- Abbildungen und Platzhalter --- */
 figure.abb { margin: 1.6rem 0; }
 figure.abb img { max-width: 100%; height: auto; }
+/* Modellgrafik wie im Original schmaler als die Spalte */
+figure.abb-modell img { max-width: 500px; display: block; margin: 0 auto; }
 figure.abb figcaption { font-size: 15px; color: #333; margin-top: 0.5rem; }
 figure.platzhalter .abb-box {
   border: 2px dashed #bdbdbd;
